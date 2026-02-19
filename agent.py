@@ -7,7 +7,6 @@ from pathlib import Path
 import time
 from typing import Any
 
-from emi import load_emis
 from providers import Bill, provider_factory
 from reminders import ReminderService
 
@@ -44,7 +43,7 @@ def save_bills(path: Path, bills: dict[str, dict[str, Any]]) -> None:
 
 def run_cycle(config: dict[str, Any]) -> None:
     now = datetime.utcnow().isoformat()
-    today = date.today()
+
     storage_path = Path(config["storage_path"])
 
     persisted = load_existing_bills(storage_path)
@@ -62,11 +61,6 @@ def run_cycle(config: dict[str, Any]) -> None:
     save_bills(storage_path, persisted)
 
     reminder_service = ReminderService(config["reminder"])
-    reminders = reminder_service.build_due_reminders(fresh, today)
-    reminder_service.send(reminders)
-
-    emi_storage_path = Path(config.get("emi", {}).get("storage_path", "data/emis.json"))
-    reminder_service.send_monthly_emi_reminders(load_emis(emi_storage_path), today)
 
 
 def parse_args() -> argparse.Namespace:

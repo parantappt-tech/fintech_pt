@@ -1,11 +1,6 @@
 {
   "storage_path": "data/bills.json",
-  "emi": {
-    "storage_path": "data/emis.json"
-  },
-  "cashflow": {
-    "storage_path": "data/cash_advances.json"
-  },
+
   "providers": [
     {
       "type": "mock",
@@ -30,7 +25,7 @@
     }
   ],
   "reminder": {
-    "currency": "INR",
+
     "days_before_due": [7, 3, 1],
     "channels": {
       "console": true,

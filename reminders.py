@@ -7,7 +7,7 @@ import smtplib
 from email.mime.text import MIMEText
 from typing import Any
 
-from emi import EMI
+
 from providers import Bill
 
 
@@ -20,8 +20,6 @@ class Reminder:
 class ReminderService:
     def __init__(self, config: dict[str, Any]):
         self.config = config
-        self.currency = str(config.get("currency", "INR")).upper()
-        self.currency_symbol = "₹" if self.currency == "INR" else self.currency
 
     def build_due_reminders(self, bills: list[Bill], today: date) -> list[Reminder]:
         offsets = set(int(x) for x in self.config["days_before_due"])
@@ -44,24 +42,12 @@ class ReminderService:
         if smtp_cfg.get("enabled"):
             self._send_smtp(reminders, smtp_cfg)
 
-    def send_monthly_emi_reminders(self, emis: list[EMI], today: date) -> None:
-        monthly = [e for e in emis if e.due_date.year == today.year and e.due_date.month == today.month]
-        if not monthly:
-            return
 
-        print(f"[EMI REMINDER] EMIs due in {today.strftime('%B %Y')}:")
-        for emi in monthly:
-            print(
-                f"- {emi.name} ({emi.lender}) • {self.currency_symbol}{emi.amount:.2f} • "
-                f"Due {emi.due_date.isoformat()}"
-            )
-
-    def _format(self, reminder: Reminder) -> str:
         bill = reminder.bill
         return (
             "[PAYMENT REMINDER] "
             f"{bill.provider_name} • ****{bill.account_last4} • "
-            f"Amount {self.currency_symbol}{bill.statement_amount:.2f} • "
+ll.statement_amount:.2f} • "
             f"Due {bill.due_date.isoformat()} ({reminder.days_left} day(s) left)"
         )
 
