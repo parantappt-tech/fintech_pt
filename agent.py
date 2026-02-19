@@ -43,6 +43,7 @@ def save_bills(path: Path, bills: dict[str, dict[str, Any]]) -> None:
 
 def run_cycle(config: dict[str, Any]) -> None:
     now = datetime.utcnow().isoformat()
+
     storage_path = Path(config["storage_path"])
 
     persisted = load_existing_bills(storage_path)
@@ -60,8 +61,6 @@ def run_cycle(config: dict[str, Any]) -> None:
     save_bills(storage_path, persisted)
 
     reminder_service = ReminderService(config["reminder"])
-    reminders = reminder_service.build_due_reminders(fresh, date.today())
-    reminder_service.send(reminders)
 
 
 def parse_args() -> argparse.Namespace:

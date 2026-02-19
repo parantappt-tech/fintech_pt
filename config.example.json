@@ -1,5 +1,6 @@
 {
   "storage_path": "data/bills.json",
+
   "providers": [
     {
       "type": "mock",
@@ -24,6 +25,7 @@
     }
   ],
   "reminder": {
+
     "days_before_due": [7, 3, 1],
     "channels": {
       "console": true,

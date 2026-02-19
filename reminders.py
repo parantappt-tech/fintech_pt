@@ -7,6 +7,7 @@ import smtplib
 from email.mime.text import MIMEText
 from typing import Any
 
+
 from providers import Bill
 
 
@@ -41,13 +42,12 @@ class ReminderService:
         if smtp_cfg.get("enabled"):
             self._send_smtp(reminders, smtp_cfg)
 
-    @staticmethod
-    def _format(reminder: Reminder) -> str:
+
         bill = reminder.bill
         return (
             "[PAYMENT REMINDER] "
             f"{bill.provider_name} • ****{bill.account_last4} • "
-            f"Amount ${bill.statement_amount:.2f} • "
+ll.statement_amount:.2f} • "
             f"Due {bill.due_date.isoformat()} ({reminder.days_left} day(s) left)"
         )
 
