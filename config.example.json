@@ -1,0 +1,41 @@
+{
+  "storage_path": "data/bills.json",
+  "providers": [
+    {
+      "type": "mock",
+      "name": "Primary Card",
+      "account_last4": "1234",
+      "statement_amount": 287.4,
+      "due_date": "2026-03-10"
+    },
+    {
+      "type": "email_imap",
+      "name": "Travel Card",
+      "host": "imap.example.com",
+      "port": 993,
+      "username": "your_email@example.com",
+      "password_env": "CC_IMAP_PASSWORD",
+      "mailbox": "INBOX",
+      "search_from": "statements@bank.com",
+      "search_subject_contains": "Credit Card Statement",
+      "due_date_regex": "Due Date[: ]+([0-9]{4}-[0-9]{2}-[0-9]{2})",
+      "amount_regex": "Total Amount Due[: ]+([0-9]+\\.[0-9]{2})",
+      "account_last4_regex": "Account ending ([0-9]{4})"
+    }
+  ],
+  "reminder": {
+    "days_before_due": [7, 3, 1],
+    "channels": {
+      "console": true,
+      "smtp": {
+        "enabled": false,
+        "host": "smtp.example.com",
+        "port": 587,
+        "username": "your_email@example.com",
+        "password_env": "CC_SMTP_PASSWORD",
+        "from_email": "your_email@example.com",
+        "to_email": "your_email@example.com"
+      }
+    }
+  }
+}
